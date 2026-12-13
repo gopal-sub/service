@@ -3,16 +3,21 @@ package main
 import (
 	"fmt"
 	"log"
+	"net/http"
 	"os"
-	"time"
 )
 
 
 func main(){
-
-	pid:=os.Getpid()
-
+	pid := os.Getpid()
 	fmt.Println(pid)
-	log.Print("server starting ")
-	time.Sleep(10*time.Minute)
+	
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request){
+		w.Write([]byte("hi there"))
+	})
+
+	log.Print("server runnin ")
+
+	log.Print(http.ListenAndServe(":8080", nil))
+	
 }
